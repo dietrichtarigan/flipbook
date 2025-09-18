@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipbook Gallery - Real3D Flipbook</title>
+    <link rel="stylesheet" href="css/flipbook.min.css">
+    <link rel="stylesheet" href="css/jquery-ui.css">
+    <link rel="stylesheet" href="assets/demo/demo-styles.css">
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .gallery-flipbook {
+            width: 100%;
+            height: 300px;
+            background: #f8f9fa;
+        }
+
+        .gallery-info {
+            padding: 20px;
+        }
+
+        .gallery-info h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .gallery-info p {
+            color: #666;
+            margin: 0 0 15px 0;
+        }
+
+        .gallery-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .action-btn.primary {
+            background: #007cba;
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: #f1f1f1;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Flipbook Gallery</h1>
+            <p>Explore different flipbook configurations and use cases</p>
+            <a href="index.html" class="btn">← Back to Main Demo</a>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div id="gallery1" class="gallery-flipbook"></div>
+                <div class="gallery-info">
+                    <h3>Magazine Style</h3>
+                    <p>Perfect for digital magazines and brochures with smooth page transitions.</p>
+                    <div class="gallery-actions">
+                        <button class="action-btn primary" onclick="gallery1.fullscreen()">Fullscreen</button>
+                        <button class="action-btn secondary" onclick="gallery1.autoFlip()">Auto Flip</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div id="gallery2" class="gallery-flipbook"></div>
+                <div class="gallery-info">
+                    <h3>Catalog View</h3>
+                    <p>Ideal for product catalogs with zoom and search functionality.</p>
+                    <div class="gallery-actions">
+                        <button class="action-btn primary" onclick="gallery2.zoomIn()">Zoom In</button>
+                        <button class="action-btn secondary" onclick="gallery2.search()">Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div id="gallery3" class="gallery-flipbook"></div>
+                <div class="gallery-info">
+                    <h3>Book Reader</h3>
+                    <p>Classic book reading experience with bookmarks and notes.</p>
+                    <div class="gallery-actions">
+                        <button class="action-btn primary" onclick="gallery3.bookmark()">Bookmark</button>
+                        <button class="action-btn secondary" onclick="gallery3.toc()">Contents</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div id="gallery4" class="gallery-flipbook"></div>
+                <div class="gallery-info">
+                    <h3>Photo Album</h3>
+                    <p>Beautiful photo album with slideshow and sharing features.</p>
+                    <div class="gallery-actions">
+                        <button class="action-btn primary" onclick="gallery4.slideshow()">Slideshow</button>
+                        <button class="action-btn secondary" onclick="gallery4.share()">Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div id="gallery5" class="gallery-flipbook"></div>
+                <div class="gallery-info">
+                    <h3>Interactive Report</h3>
+                    <p>Business reports with interactive charts and data visualization.</p>
+                    <div class="gallery-actions">
+                        <button class="action-btn primary" onclick="gallery5.download()">Download</button>
+                        <button class="action-btn secondary" onclick="gallery5.print()">Print</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div id="gallery6" class="gallery-flipbook"></div>
+                <div class="gallery-info">
+                    <h3>Portfolio Showcase</h3>
+                    <p>Creative portfolio with smooth animations and modern design.</p>
+                    <div class="gallery-actions">
+                        <button class="action-btn primary" onclick="gallery6.animations()">Animations</button>
+                        <button class="action-btn secondary" onclick="gallery6.contact()">Contact</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🎨 Customization Options</h2>
+            <div class="settings-panel">
+                <div class="setting-group">
+                    <label>Background Color:</label>
+                    <input type="color" id="bgColor" value="#ffffff" onchange="updateBackground(this.value)">
+                </div>
+                <div class="setting-group">
+                    <label>Page Animation:</label>
+                    <select id="animation" onchange="updateAnimation(this.value)">
+                        <option value="default">Default</option>
+                        <option value="slide">Slide</option>
+                        <option value="fade">Fade</option>
+                        <option value="flip">Flip</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label>Auto Play Speed (seconds):</label>
+                    <input type="range" id="speed" min="1" max="10" value="3" onchange="updateSpeed(this.value)">
+                    <span id="speedValue">3s</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/libs/three.min.js"></script>
+    <script src="js/libs/pdf.min.js"></script>
+    <script src="js/flipbook.min.js"></script>
+    <script src="js/flipbook.webgl.min.js"></script>
+    <script src="assets/demo/demo-config.js"></script>
+
+    <script>
+        let galleryBooks = {};
+
+        document.addEventListener('DOMContentLoaded', function () {
+            initGallery();
+        });
+
+        function initGallery() {
+            const themes = [
+                { bg: '#FF6B6B', name: 'Magazine' },
+                { bg: '#4ECDC4', name: 'Catalog' },
+                { bg: '#45B7D1', name: 'Book' },
+                { bg: '#96CEB4', name: 'Album' },
+                { bg: '#FECA57', name: 'Report' },
+                { bg: '#FF9FF3', name: 'Portfolio' }
+            ];
+
+            themes.forEach((theme, index) => {
+                const id = `gallery${index + 1}`;
+                try {
+                    if (typeof Real3DFlipbook !== 'undefined') {
+                        galleryBooks[id] = new Real3DFlipbook({
+                            container: document.getElementById(id),
+                            pages: DemoMethods.createCustomPages(6),
+                            width: 350,
+                            height: 300,
+                            backgroundColor: theme.bg,
+                            autoPlay: false,
+                            pageMode: 'single'
+                        });
+                    } else {
+                        createFallback(id, theme.name);
+                    }
+                } catch (e) {
+                    console.error(`Failed to initialize ${id}:`, e);
+                    createFallback(id, theme.name);
+                }
+            });
+        }
+
+        function createFallback(id, name) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.innerHTML = `
+                    <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: linear-gradient(45deg, #f0f0f0, #e0e0e0); color: #666;">
+                        <div style="text-align: center;">
+                            <h4>${name} Flipbook</h4>
+                            <p>Demo Preview</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function updateBackground(color) {
+            Object.values(galleryBooks).forEach(book => {
+                if (book && book.setBackgroundColor) {
+                    book.setBackgroundColor(color);
+                }
+            });
+        }
+
+        function updateAnimation(type) {
+            Object.values(galleryBooks).forEach(book => {
+                if (book && book.setAnimation) {
+                    book.setAnimation(type);
+                }
+            });
+        }
+
+        function updateSpeed(speed) {
+            document.getElementById('speedValue').textContent = speed + 's';
+            Object.values(galleryBooks).forEach(book => {
+                if (book && book.setAutoPlaySpeed) {
+                    book.setAutoPlaySpeed(parseInt(speed) * 1000);
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+{
+    "name": "real3d-flipbook-netlify",
+    "version": "1.0.0",
+    "description": "Real3D Flipbook static deployment for Netlify",
+    "main": "index.html",
+    "scripts": {
+        "build": "echo 'Building static assets...' && npm run copy-assets",
+        "copy-assets": "echo 'Assets already in place'",
+        "dev": "npx http-server . -p 3000 -o",
+        "start": "npm run dev",
+        "test": "echo 'No tests specified'"
+    },
+    "keywords": [
+        "flipbook",
+        "3d",
+        "pdf",
+        "viewer",
+        "interactive",
+        "static",
+        "netlify"
+    ],
+    "author": "Real3D Flipbook Team",
+    "license": "Commercial",
+    "devDependencies": {
+        "http-server": "^14.1.1"
+    },
+    "engines": {
+        "node": ">=14.0.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/dietrichtarigan/flipbook.git"
+    },
+    "homepage": "https://dietrichtarigan.github.io/flipbook",
+    "browserslist": [
+        "> 1%",
+        "last 2 versions",
+        "not dead"
+    ]
+}

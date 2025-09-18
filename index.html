@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real3D Flipbook Demo</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/flipbook.min.css">
+    <link rel="stylesheet" href="css/jquery-ui.css">
+    <link rel="stylesheet" href="assets/demo/demo-styles.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .demo-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .flipbook-container {
+            width: 100%;
+            height: 600px;
+            margin: 20px 0;
+        }
+
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #007cba;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #005a87;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Real3D Flipbook Demo</h1>
+            <p>Interactive 3D flipbook and PDF viewer demonstration</p>
+            <div class="controls">
+                <a href="gallery.html" class="btn">📚 View Gallery</a>
+                <a href="https://github.com/your-repo/flipbook-demo" class="btn" target="_blank">📁 Source Code</a>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Basic Flipbook Demo</h2>
+            <div id="flipbook1" class="flipbook-container"></div>
+            <div class="controls">
+                <button class="btn" onclick="flipbook1.prevPage()">Previous Page</button>
+                <button class="btn" onclick="flipbook1.nextPage()">Next Page</button>
+                <button class="btn" onclick="flipbook1.zoomIn()">Zoom In</button>
+                <button class="btn" onclick="flipbook1.zoomOut()">Zoom Out</button>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>PDF Viewer Demo</h2>
+            <div id="flipbook2" class="flipbook-container"></div>
+            <div class="controls">
+                <input type="file" id="pdfFile" accept=".pdf" onchange="loadPDF(this)">
+                <button class="btn" onclick="flipbook2.fullscreen()">Fullscreen</button>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>WebGL 3D Mode Demo</h2>
+            <div id="flipbook3" class="flipbook-container"></div>
+            <div class="controls">
+                <button class="btn" onclick="flipbook3.toggle3D()">Toggle 3D</button>
+                <button class="btn" onclick="flipbook3.autoFlip()">Auto Flip</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/libs/three.min.js"></script>
+    <script src="js/libs/pdf.min.js"></script>
+    <script src="js/flipbook.min.js"></script>
+    <script src="js/flipbook.webgl.min.js"></script>
+    <script src="js/flipbook.pdfservice.min.js"></script>
+    <script src="assets/demo/demo-config.js"></script>
+
+    <script>
+        // Initialize flipbooks when page loads
+        let flipbook1, flipbook2, flipbook3;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Check if Real3DFlipbook is available
+            if (typeof Real3DFlipbook === 'undefined') {
+                console.warn('Real3DFlipbook library not loaded. Using fallback demo.');
+                initFallbackDemo();
+                return;
+            }
+
+            // Basic Flipbook
+            try {
+                flipbook1 = DemoMethods.initBasicFlipbook('flipbook1');
+            } catch (e) {
+                console.error('Failed to initialize basic flipbook:', e);
+            }
+
+            // PDF Viewer
+            try {
+                flipbook2 = DemoMethods.initPDFViewer('flipbook2');
+            } catch (e) {
+                console.error('Failed to initialize PDF viewer:', e);
+            }
+
+            // WebGL 3D Mode
+            try {
+                flipbook3 = DemoMethods.initWebGLFlipbook('flipbook3');
+            } catch (e) {
+                console.error('Failed to initialize WebGL flipbook:', e);
+            }
+        });
+
+        function initFallbackDemo() {
+            // Fallback demo when flipbook library is not available
+            const containers = ['flipbook1', 'flipbook2', 'flipbook3'];
+            containers.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.innerHTML = `
+                        <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f0f0f0; border: 2px dashed #ccc; color: #666;">
+                            <div style="text-align: center;">
+                                <h3>Demo Placeholder</h3>
+                                <p>Real3D Flipbook would appear here</p>
+                                <small>Library loading...</small>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Function to load PDF file
+        function loadPDF(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const url = URL.createObjectURL(file);
+                flipbook2.loadPDF(url);
+            }
+        }
+
+        // Additional utility functions
+        function createSamplePages() {
+            // Create sample pages if images don't exist
+            const canvas = document.createElement('canvas');
+            canvas.width = 400;
+            canvas.height = 600;
+            const ctx = canvas.getContext('2d');
+
+            for (let i = 1; i <= 4; i++) {
+                ctx.fillStyle = `hsl(${i * 60}, 70%, 80%)`;
+                ctx.fillRect(0, 0, 400, 600);
+                ctx.fillStyle = '#333';
+                ctx.font = '48px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(`Page ${i}`, 200, 300);
+
+                // Convert to blob and create sample images
+                canvas.toBlob(function (blob) {
+                    // In a real implementation, you'd save these as actual image files
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>
